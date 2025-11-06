@@ -14,9 +14,14 @@ const { NotImplementedError } = require('../lib');
  * calculateHanoi(9, 4308) => { turns: 511, seconds: 427 }
  *
  */
-function calculateHanoi(/* disksNumber, turnsSpeed */) {
-  // Remove line below and write your code here
-  throw new NotImplementedError('Not implemented');
+function calculateHanoi(disks, turnsSpeed) {
+    const turns = Math.pow(2, disks) - 1;
+    const totalTimeSeconds = (turns * 3600) / turnsSpeed;
+
+    return {
+        turns: turns,
+        seconds: Math.floor(totalTimeSeconds),
+    };
 }
 
 module.exports = {

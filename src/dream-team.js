@@ -13,9 +13,26 @@ const { NotImplementedError } = require('../lib');
  * createDreamTeam(['Olivia', 1111, 'Lily', 'Oscar', true, null]) => 'LOO'
  *
  */
-function createDreamTeam(/* members */) {
-  // Remove line below and write your code here
-  throw new NotImplementedError('Not implemented');
+function createDreamTeam(members) {
+    if (!Array.isArray(members)) {
+        return false;
+    }
+
+    const initials = members
+        .filter(member => typeof member === 'string')
+        .map(member => {
+            const trimmedName = member.trim();
+
+            if (trimmedName.length > 0) {
+                return trimmedName[0].toUpperCase();
+            }
+            return '';
+        })
+        .filter(initial => initial !== '');
+
+    initials.sort();
+
+    return initials.join('');
 }
 
 module.exports = {
