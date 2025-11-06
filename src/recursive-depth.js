@@ -13,10 +13,22 @@ const { NotImplementedError } = require('../lib');
  *
  */
 class DepthCalculator {
-  calculateDepth(/* arr */) {
-    // Remove line below and write your code here
-    throw new NotImplementedError('Not implemented');
-  }
+    calculateDepth(arr) {
+        let depth = 1;
+        let maxSubDepth = 0;
+
+        for (const element of arr) {
+            if (Array.isArray(element)) {
+                const subDepth = this.calculateDepth(element);
+
+                if (subDepth > maxSubDepth) {
+                    maxSubDepth = subDepth;
+                }
+            }
+        }
+
+        return depth + maxSubDepth;
+    }
 }
 
 module.exports = {
