@@ -15,9 +15,40 @@ const { NotImplementedError } = require('../lib');
  * the output should be ["file", "file(1)", "image", "file(1)(1)", "file(2)"]
  *
  */
-function renameFiles(/* names */) {
-  // Remove line below and write your code here
-  throw new NotImplementedError('Not implemented');
+function renameFiles(names) {
+    const nameCounts = {};
+    const result = [];
+
+    for (const originalName of names) {
+        let currentName = originalName;
+
+        if (nameCounts.hasOwnProperty(currentName)) {
+            let k = nameCounts[currentName];
+            let uniqueNameFound = false;
+
+            while (!uniqueNameFound) {
+                const suffixedName = `${originalName}(${k})`;
+
+                if (!nameCounts.hasOwnProperty(suffixedName)) {
+                    currentName = suffixedName;
+                    uniqueNameFound = true;
+                }
+
+                k++;
+            }
+
+            nameCounts[originalName] = k;
+
+        }
+
+        result.push(currentName);
+
+        if (!nameCounts.hasOwnProperty(currentName)) {
+            nameCounts[currentName] = 1;
+        }
+    }
+
+    return result;
 }
 
 module.exports = {
