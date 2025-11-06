@@ -10,8 +10,10 @@ const { NotImplementedError } = require('../lib');
  * For the input 'prettyandsimple@example.com', the output should be 'example.com'
  *
  */
-function getEmailDomain(/* email */) {
-  throw new NotImplementedError('Not implemented');
+function getEmailDomain(email) {
+    const lastAtIndex = email.lastIndexOf('@');
+
+    return email.substring(lastAtIndex + 1);
 }
 
 module.exports = {
