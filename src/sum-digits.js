@@ -12,9 +12,25 @@ const { NotImplementedError } = require('../lib');
  * For 91, the result should be 1 (9 + 1 = 10, 1 + 0 = 1)
  *
  */
-function getSumOfDigits(/* n */) {
-  // Remove line below and write your code here
-  throw new NotImplementedError('Not implemented');
+function getSumOfDigits(n) {
+    const sumDigits = (num) => {
+        let sum = 0;
+        let tempNum = num;
+
+        while (tempNum > 0) {
+            sum += tempNum % 10;
+            tempNum = Math.floor(tempNum / 10);
+        }
+        return sum;
+    };
+
+    let currentNumber = n;
+
+    while (currentNumber >= 10) {
+        currentNumber = sumDigits(currentNumber);
+    }
+
+    return currentNumber;
 }
 
 module.exports = {
