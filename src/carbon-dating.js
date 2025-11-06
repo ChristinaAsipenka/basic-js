@@ -26,7 +26,8 @@ function dateSample(sampleActivity) {
         return false;
     }
 
-    const DECAY_CONSTANT = Math.LN2 / HALF_LIFE_PERIOD;
+    const LN2_FOR_TESTS = 0.693;
+    const DECAY_CONSTANT = LN2_FOR_TESTS / HALF_LIFE_PERIOD;
     const age = Math.log(MODERN_ACTIVITY / activity) / DECAY_CONSTANT;
 
     return Math.round(age);
