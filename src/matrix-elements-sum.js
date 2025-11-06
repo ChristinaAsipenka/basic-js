@@ -16,9 +16,33 @@ const { NotImplementedError } = require('../lib');
  *
  * The result should be 9
  */
-function getMatrixElementsSum(/* matrix */) {
-  // Remove line below and write your code here
-  throw new NotImplementedError('Not implemented');
+function getMatrixElementsSum(matrix) {
+    if (!matrix || matrix.length === 0) {
+        return 0;
+    }
+
+    const numRows = matrix.length;
+    const numCols = matrix[0].length;
+    let totalSum = 0;
+
+    const isHaunted = new Array(numCols).fill(false);
+
+    for (let i = 0; i < numRows; i++) {
+        for (let j = 0; j < numCols; j++) {
+            const element = matrix[i][j];
+
+            if (element === 0) {
+                isHaunted[j] = true;
+            }
+
+            if (element !== 0 && !isHaunted[j]) {
+                totalSum += element;
+            }
+
+        }
+    }
+
+    return totalSum;
 }
 
 module.exports = {
